@@ -1,0 +1,133 @@
+[gd_scene load_steps=12 format=3 uid="uid://darywx8rlr1as"]
+
+[ext_resource type="Script" uid="uid://bf7gb3v0w6uvf" path="res://scripts/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" uid="uid://34g5ljgw4uvy" path="res://assets/sprites/Design_sem_nome_1_-removebg-preview.png" id="2_md0e3"]
+[ext_resource type="AudioStream" uid="uid://bt7dcc74ne0f7" path="res://assets/sprites/videoplayback_1.ogg" id="3_4ra3w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
+radius = 32.0
+
+[sub_resource type="Animation" id="Animation_4ra3w"]
+resource_name = "CIMA"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0015741121, 0.10231729),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [6, 1]
+}
+
+[sub_resource type="Animation" id="Animation_nenq2"]
+resource_name = "DIREITA"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10231729),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [7, 2]
+}
+
+[sub_resource type="Animation" id="Animation_xwavj"]
+resource_name = "ESQUERDA"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1038914),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_c4w8v"]
+resource_name = "FRENTE"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1038914, 0.20306046),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [3, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_5uy6h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [14]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_md484"]
+_data = {
+&"CIMA": SubResource("Animation_4ra3w"),
+&"DIREITA": SubResource("Animation_nenq2"),
+&"ESQUERDA": SubResource("Animation_xwavj"),
+&"FRENTE": SubResource("Animation_c4w8v"),
+&"RESET": SubResource("Animation_5uy6h")
+}
+
+[node name="Enemy" type="CharacterBody2D"]
+z_index = 1
+position = Vector2(0, -1)
+script = ExtResource("1_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(5, -52.000004)
+scale = Vector2(0.9086339, 1.0178572)
+texture = ExtResource("2_md0e3")
+hframes = 4
+vframes = 3
+frame = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -27)
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+position = Vector2(3, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(-3, -19)
+shape = SubResource("CircleShape2D_detection")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_md484")
+}
+
+[node name="JumpscareSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_4ra3w")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
